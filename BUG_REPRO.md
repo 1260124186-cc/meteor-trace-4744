@@ -1,0 +1,1 @@
+A duplicate telemetry sequence is accepted by the HTTP boundary even though the ingestion layer detects the duplicate. The observable contract is that the second POST to the same session packet endpoint must be rejected with HTTP 409 and must not be reported as accepted.
