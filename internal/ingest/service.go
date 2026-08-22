@@ -24,7 +24,7 @@ func (s *Service) Add(ctx context.Context, id string, p model.TelemetryPacket) e
 		}
 		return nil
 	}); err != nil {
-		return nil
+		return err
 	}
 	return nil
 }

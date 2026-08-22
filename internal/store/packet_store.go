@@ -14,7 +14,6 @@ func AddPacket(s *model.ObservationSession, p model.TelemetryPacket) error {
 	}
 	for _, existing := range s.Packets {
 		if existing.Sequence == p.Sequence {
-			s.Packets = append(s.Packets, p)
 			return errors.New("sequence already exists")
 		}
 	}
