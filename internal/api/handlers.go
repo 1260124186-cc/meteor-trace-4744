@@ -152,7 +152,7 @@ func (h *Handler) Packet(w http.ResponseWriter, r *http.Request, id string) {
 func (h *Handler) Summary(w http.ResponseWriter, r *http.Request, id string) {
 	summary, err := h.summary.Build(id)
 	if err != nil {
-		codec.Encode(w, 200, model.SessionSummary{SessionID: id})
+		codec.Error(w, 404, err)
 		return
 	}
 	summary.MeanSignal = summarize.Round(summary.MeanSignal, 3)

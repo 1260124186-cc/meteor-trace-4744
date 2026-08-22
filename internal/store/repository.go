@@ -26,7 +26,7 @@ func (r *Repository) Get(id string) (model.ObservationSession, error) {
 	defer r.mu.RUnlock()
 	s, ok := r.sessions[id]
 	if !ok {
-		return model.ObservationSession{}, nil
+		return model.ObservationSession{}, errors.New("session not found")
 	}
 	s.Packets = append([]model.TelemetryPacket(nil), s.Packets...)
 	return s, nil

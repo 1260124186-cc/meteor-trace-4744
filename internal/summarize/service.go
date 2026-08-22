@@ -24,7 +24,7 @@ func New(repo *store.Repository) *Service { return &Service{repo: repo} }
 func (s *Service) Build(id string) (model.SessionSummary, error) {
 	session, err := s.repo.Get(id)
 	if err != nil {
-		return model.SessionSummary{}, nil
+		return model.SessionSummary{}, err
 	}
 	summary := model.SessionSummary{SessionID: session.ID, Station: session.Station, Target: session.Target, Status: session.Status, PacketCount: len(session.Packets), MissingSequences: timeline.Gaps(session.Packets), Risks: make([]string, 0, 3)}
 	if len(session.Packets) == 0 {
