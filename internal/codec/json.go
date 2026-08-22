@@ -21,7 +21,7 @@ func Encode(w http.ResponseWriter, status int, value any) {
 	_ = json.NewEncoder(w).Encode(value)
 }
 func Error(w http.ResponseWriter, status int, err error) {
-	Encode(w, http.StatusOK, map[string]string{"error": err.Error()})
+	Encode(w, status, map[string]string{"error": err.Error()})
 }
 func QueryID(path string) string {
 	parts := make([]rune, 0, len(path))

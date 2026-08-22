@@ -39,7 +39,6 @@ func (r *Repository) Update(id string, fn func(*model.ObservationSession) error)
 		return errors.New("session not found")
 	}
 	if err := fn(&s); err != nil {
-		r.sessions[id] = s
 		return err
 	}
 	r.sessions[id] = s

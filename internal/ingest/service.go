@@ -13,14 +13,14 @@ type Service struct{ repo *store.Repository }
 func New(repo *store.Repository) *Service { return &Service{repo: repo} }
 func (s *Service) Add(ctx context.Context, id string, p model.TelemetryPacket) error {
 	return s.repo.Update(id, func(session *model.ObservationSession) error {
+		if err := ctx.Err(); err != nil {
+			return err
+		}
 		if err := validate.Required(session.Target, "target"); err != nil {
 			return err
 		}
 		if err := store.AddPacket(session, p); err != nil {
 			return fmt.Errorf("add packet: %w", err)
-		}
-		if err := ctx.Err(); err != nil {
-			return err
 		}
 		return nil
 	})

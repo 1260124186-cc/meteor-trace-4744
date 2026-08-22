@@ -142,7 +142,10 @@ func (h *Handler) Packet(w http.ResponseWriter, r *http.Request, id string) {
 		return
 	}
 	packet := model.TelemetryPacket{Sequence: req.Sequence, SampledAt: at, TemperatureC: req.TemperatureC, Signal: req.Signal, Payload: req.Payload}
-	_ = h.ingest.Add(r.Context(), id, packet)
+	if err := h.ingest.Add(r.Context(), id, packet); err != nil {
+		codec.Error(w, 409, err)
+		return
+	}
 	h.metrics.Packet()
 	codec.Encode(w, 201, map[string]any{"sequence": packet.Sequence, "accepted": true})
 }
