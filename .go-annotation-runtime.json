@@ -1,0 +1,53 @@
+{
+  "shape": "backend",
+  "service": {
+    "command": "go run ./cmd/meteortrace",
+    "health": {
+      "url": "http://127.0.0.1:18080/healthz",
+      "method": "GET",
+      "status": 200,
+      "contains": "ok"
+    },
+    "api": {
+      "url": "http://127.0.0.1:18080/api/sessions",
+      "method": "POST",
+      "status": 201,
+      "body": "{\"id\":\"api-session\",\"station\":\"alpha\",\"target\":\"M42\"}",
+      "contains": "OPEN"
+    },
+    "startup_timeout_seconds": 20
+  },
+  "workflow_checks": [
+    {
+      "workflow_id": "create-session",
+      "url": "http://127.0.0.1:18080/api/sessions",
+      "method": "POST",
+      "status": 201,
+      "body": "{\"id\":\"runtime-session\",\"station\":\"alpha\",\"target\":\"M42\",\"started_at\":\"2026-01-01T00:00:00Z\"}",
+      "contains": "OPEN"
+    },
+    {
+      "workflow_id": "ingest-telemetry",
+      "url": "http://127.0.0.1:18080/api/sessions/runtime-session/packets",
+      "method": "POST",
+      "status": 201,
+      "body": "{\"sequence\":1,\"sampled_at\":\"2026-01-01T00:00:01Z\",\"signal\":0.9,\"temperature_c\":3}",
+      "contains": "accepted"
+    },
+    {
+      "workflow_id": "summarize-session",
+      "url": "http://127.0.0.1:18080/api/sessions/runtime-session/summary",
+      "method": "GET",
+      "status": 200,
+      "contains": "packet_count"
+    },
+    {
+      "workflow_id": "close-session",
+      "url": "http://127.0.0.1:18080/api/sessions/runtime-session/close",
+      "method": "POST",
+      "status": 200,
+      "body": "{}",
+      "contains": "CLOSED"
+    }
+  ]
+}

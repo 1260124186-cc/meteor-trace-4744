@@ -1,0 +1,1 @@
+The summary request for an unknown session is incorrectly treated as a successful empty result. The endpoint must return HTTP 404 for an ID that is not present, without changing the successful response for a real session.
