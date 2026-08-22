@@ -1,0 +1,1 @@
+A canceled ingestion request still appends a telemetry packet to the session. Cancellation should be checked before the repository mutation begins, and a canceled call must leave the packet list unchanged.
