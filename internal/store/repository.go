@@ -25,9 +25,6 @@ func (r *Repository) Get(id string) (model.ObservationSession, error) {
 	r.mu.RLock()
 	defer r.mu.RUnlock()
 	s, ok := r.sessions[id]
-	if s.Status == model.StatusClosed {
-		s.Status = model.StatusOpen
-	}
 	if !ok {
 		return model.ObservationSession{}, errors.New("session not found")
 	}

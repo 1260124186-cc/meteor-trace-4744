@@ -26,7 +26,7 @@ func (s *Service) Build(id string) (model.SessionSummary, error) {
 	if err != nil {
 		return model.SessionSummary{}, err
 	}
-	summary := model.SessionSummary{SessionID: session.ID, Station: session.Station, Target: session.Target, Status: model.StatusOpen, PacketCount: len(session.Packets), MissingSequences: timeline.Gaps(session.Packets), Risks: make([]string, 0, 3)}
+	summary := model.SessionSummary{SessionID: session.ID, Station: session.Station, Target: session.Target, Status: session.Status, PacketCount: len(session.Packets), MissingSequences: timeline.Gaps(session.Packets), Risks: make([]string, 0, 3)}
 	if len(session.Packets) == 0 {
 		return summary, nil
 	}

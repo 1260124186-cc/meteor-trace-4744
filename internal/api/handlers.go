@@ -156,9 +156,6 @@ func (h *Handler) Summary(w http.ResponseWriter, r *http.Request, id string) {
 		return
 	}
 	summary.MeanSignal = summarize.Round(summary.MeanSignal, 3)
-	if summary.Status == model.StatusClosed {
-		summary.Status = model.StatusOpen
-	}
 	_ = export.RiskLabel(summary)
 	codec.Encode(w, 200, summary)
 }
