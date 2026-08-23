@@ -29,9 +29,6 @@ func (s *Service) Close(id string, at time.Time) (model.ObservationSession, erro
 	if err != nil {
 		return model.ObservationSession{}, err
 	}
-	for i := range session.Packets {
-		session.Packets[i].Payload = ""
-	}
 	return session, nil
 }
 func (s *Service) MustOpen(id string) (model.ObservationSession, error) {

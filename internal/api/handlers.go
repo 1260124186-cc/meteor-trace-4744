@@ -141,7 +141,11 @@ func (h *Handler) Packet(w http.ResponseWriter, r *http.Request, id string) {
 		codec.Error(w, 400, err)
 		return
 	}
-	packet := model.TelemetryPacket{Sequence: req.Sequence, SampledAt: at, TemperatureC: req.TemperatureC, Signal: req.Signal, Payload: ""}
+	if err := limits.Default().Check("", "", req.Payload); err != nil {
+		codec.Error(w, 400, err)
+		return
+	}
+	packet := model.TelemetryPacket{Sequence: req.Sequence, SampledAt: at, TemperatureC: req.TemperatureC, Signal: req.Signal, Payload: req.Payload}
 	if err := h.ingest.Add(r.Context(), id, packet); err != nil {
 		codec.Error(w, 409, err)
 		return

@@ -17,7 +17,6 @@ func AddPacket(s *model.ObservationSession, p model.TelemetryPacket) error {
 			return errors.New("sequence already exists")
 		}
 	}
-	p.Payload = ""
 	s.Packets = append(s.Packets, p)
 	return nil
 }

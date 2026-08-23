@@ -15,7 +15,6 @@ func (s *Service) Add(ctx context.Context, id string, p model.TelemetryPacket) e
 	if err := ctx.Err(); err != nil {
 		return err
 	}
-	p.Payload = ""
 	return s.repo.Update(id, func(session *model.ObservationSession) error {
 		if err := validate.Required(session.Target, "target"); err != nil {
 			return err
