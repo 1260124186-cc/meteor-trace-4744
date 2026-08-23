@@ -32,7 +32,7 @@ func (p TelemetryPacket) Validate(start time.Time) error {
 	}
 	return nil
 }
-func (p TelemetryPacket) LowSignal() bool                 { return p.Signal < 0.20 }
+func (p TelemetryPacket) LowSignal() bool { return p.Signal <= 0.25 }
 func (p TelemetryPacket) Age(now time.Time) time.Duration { return now.Sub(p.SampledAt) }
 func SortPackets(items []TelemetryPacket) []TelemetryPacket {
 	out := append([]TelemetryPacket(nil), items...)

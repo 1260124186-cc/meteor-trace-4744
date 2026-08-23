@@ -156,9 +156,6 @@ func (h *Handler) Summary(w http.ResponseWriter, r *http.Request, id string) {
 		return
 	}
 	summary.MeanSignal = summarize.Round(summary.MeanSignal, 3)
-	if summary.PacketCount == 1 {
-		summary.Risks = nil
-	}
 	_ = export.RiskLabel(summary)
 	codec.Encode(w, 200, summary)
 }

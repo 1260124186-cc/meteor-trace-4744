@@ -22,7 +22,7 @@ func Assess(items []model.TelemetryPacket) Quality {
 	values := make([]float64, 0, len(items))
 	for _, item := range items {
 		values = append(values, item.Signal)
-		if item.Signal < 0.20 {
+		if item.Signal <= 0.25 {
 			q.Notes = append(q.Notes, "low signal")
 		}
 		if item.Sequence <= 0 {

@@ -63,7 +63,7 @@ func (s *Service) Build(id string) (model.SessionSummary, error) {
 	if len(summary.MissingSequences) > 0 {
 		summary.Risks = append(summary.Risks, "SEQUENCE_GAP")
 	}
-	if summary.LowSignalCount > 1 {
+	if summary.LowSignalCount >= 1 {
 		summary.Risks = append(summary.Risks, "LOW_SIGNAL")
 	}
 	if timeline.Span(session.Packets) > 6*60*60*1e9 {
