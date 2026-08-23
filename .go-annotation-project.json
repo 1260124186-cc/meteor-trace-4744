@@ -1,0 +1,135 @@
+{
+  "schema_version": 1,
+  "name": "meteor-trace",
+  "summary": "观测会话与遥测摘要服务",
+  "user_roles": [
+    "观测员",
+    "值班分析员"
+  ],
+  "entities": [
+    "observation-session",
+    "telemetry-packet",
+    "session-summary"
+  ],
+  "workflows": [
+    {
+      "id": "create-session",
+      "name": "创建会话",
+      "actor": "观测员",
+      "entry": "POST /api/sessions",
+      "steps": [
+        "校验站点与目标",
+        "创建 OPEN 会话"
+      ],
+      "success": "返回会话标识",
+      "failure": "非法时间返回 400",
+      "verification": "POST 后读取摘要"
+    },
+    {
+      "id": "ingest-telemetry",
+      "name": "接收遥测",
+      "actor": "观测员",
+      "entry": "POST /api/sessions/{id}/packets",
+      "steps": [
+        "校验序号和采样时刻",
+        "追加遥测包并更新索引"
+      ],
+      "success": "返回包序号",
+      "failure": "重复序号返回 409",
+      "verification": "追加后摘要计数增加"
+    },
+    {
+      "id": "summarize-session",
+      "name": "生成摘要",
+      "actor": "值班分析员",
+      "entry": "GET /api/sessions/{id}/summary",
+      "steps": [
+        "读取会话时间线",
+        "计算信号与缺包风险"
+      ],
+      "success": "返回统计摘要",
+      "failure": "未知会话返回 404",
+      "verification": "摘要包含包数量"
+    },
+    {
+      "id": "close-session",
+      "name": "结束会话",
+      "actor": "观测员",
+      "entry": "POST /api/sessions/{id}/close",
+      "steps": [
+        "检查会话可关闭",
+        "冻结会话状态"
+      ],
+      "success": "返回 CLOSED",
+      "failure": "重复关闭返回 409",
+      "verification": "关闭后追加被拒绝"
+    }
+  ],
+  "module_plan": [
+    {
+      "package": "internal/model",
+      "workflow_ids": [
+        "create-session",
+        "ingest-telemetry",
+        "summarize-session",
+        "close-session"
+      ]
+    },
+    {
+      "package": "internal/store",
+      "workflow_ids": [
+        "create-session",
+        "ingest-telemetry",
+        "summarize-session",
+        "close-session"
+      ]
+    },
+    {
+      "package": "internal/ingest",
+      "workflow_ids": [
+        "ingest-telemetry"
+      ]
+    },
+    {
+      "package": "internal/summarize",
+      "workflow_ids": [
+        "summarize-session"
+      ]
+    },
+    {
+      "package": "internal/api",
+      "workflow_ids": [
+        "create-session",
+        "ingest-telemetry",
+        "summarize-session",
+        "close-session"
+      ]
+    }
+  ],
+  "interfaces": [
+    {
+      "name": "session create API",
+      "workflow_ids": [
+        "create-session"
+      ]
+    },
+    {
+      "name": "packet ingest API",
+      "workflow_ids": [
+        "ingest-telemetry"
+      ]
+    },
+    {
+      "name": "summary API",
+      "workflow_ids": [
+        "summarize-session"
+      ]
+    },
+    {
+      "name": "session close API",
+      "workflow_ids": [
+        "close-session"
+      ]
+    }
+  ]
+}
